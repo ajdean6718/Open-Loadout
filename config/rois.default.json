@@ -1,0 +1,32 @@
+{
+  "_comment": "Default HUD regions for a 16:9 frame. Boxes are normalized 0..1 (x, y = top-left corner). Adjust them in the HUD under Setup > Calibrate; your version is saved to config/rois.json.",
+  "rois": {
+    "minimap": { "x": 0.015, "y": 0.745, "w": 0.165, "h": 0.235 },
+    "wanted": { "x": 0.79, "y": 0.03, "w": 0.195, "h": 0.06 },
+    "cash": { "x": 0.79, "y": 0.095, "w": 0.195, "h": 0.05 },
+    "zone": { "x": 0.68, "y": 0.875, "w": 0.305, "h": 0.1 },
+    "banner": { "x": 0.2, "y": 0.36, "w": 0.6, "h": 0.24 },
+    "pause": { "x": 0.03, "y": 0.035, "w": 0.6, "h": 0.085 }
+  },
+  "detectors": {
+    "wanted": {
+      "max_stars": 6,
+      "min_value": 205,
+      "max_saturation": 70,
+      "min_fill": 0.006,
+      "max_fill": 0.12
+    },
+    "pause": {
+      "keywords": ["MAP", "BRIEF", "STATS", "SETTINGS", "GAME", "ONLINE", "STORE", "GALLERY", "PAUSED"],
+      "min_matches": 2
+    },
+    "banner": {
+      "mission_passed": ["MISSION PASSED", "MISSION COMPLETE"],
+      "wasted": ["WASTED"],
+      "busted": ["BUSTED"],
+      "collectible": ["COLLECTIBLE", "CARD FOUND", "CARD COLLECTED", "PACKAGE", "COLLECTED"],
+      "wildlife": ["WILDLIFE", "ANIMAL STUDY", "SPECIES", "STUDIED"],
+      "stunt_jump": ["STUNT JUMP"]
+    }
+  }
+}

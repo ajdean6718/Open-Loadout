@@ -1,0 +1,11 @@
+# OVERWATCH backend - core dependencies (all platforms)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+python-multipart>=0.0.9
+numpy>=1.26
+opencv-python-headless>=4.10
+Pillow>=10.3
+aiohttp>=3.9
+google-genai>=1.50

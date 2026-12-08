@@ -1,0 +1,4 @@
+# Extras for the home Mac. start.sh installs these automatically on macOS.
+pyobjc-framework-Vision>=10.3      # Apple Vision OCR (fast, on-device)
+pyobjc-framework-Quartz>=10.3      # window capture for chiaki mode
+sounddevice>=0.4.7                 # optional Mac mic and speaker for the voice link
