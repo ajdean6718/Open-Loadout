@@ -1,0 +1,8 @@
+/*
+ * JOB BOARD: styles for this one screen.
+ * Shared parts (panels, buttons, menus, rows) and every colour and size live in styles.css.
+ * Rules go in the components layer. Screen-size rules go after it, outside any layer, the same
+ * way styles.css is laid out.
+ */
+@layer components {
+}

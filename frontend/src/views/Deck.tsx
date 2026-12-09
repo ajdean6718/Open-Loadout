@@ -1,19 +1,32 @@
-import { Comms } from "../components/Comms";
-import { Intel } from "../components/Intel";
-import { MockBar } from "../components/MockBar";
-import { NowBand } from "../components/NowBand";
-import { ProfilePanel } from "../components/ProfilePanel";
+import { CallPanel } from "../components/CallPanel";
+import { Cash } from "../components/Cash";
+import { ChairLine } from "../components/ChairLine";
+import { GotYou } from "../components/GotYou";
+import { LiveView } from "../components/LiveView";
+import { Radar } from "../components/Radar";
+import { CopsKnow, Scanner } from "../components/Scanner";
+import { TalkBar } from "../components/TalkBar";
 
-export function Deck() {
+/**
+ * ON THE LINE: your side of the call. His line is the loud thing, he is watching your picture,
+ * and around it sits what he knows and what he is handling. The styles place these for each screen size.
+ */
+export function Deck({ onBoard }: { onBoard: () => void }) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <NowBand />
-      <div className="grid min-h-0 flex-1 gap-px bg-line lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)]">
-        <Comms />
-        <ProfilePanel />
-        <Intel />
+    <div className="deck">
+      <CallPanel />
+      <div className="deck-mid">
+        <ChairLine />
+        <LiveView />
+        <TalkBar />
       </div>
-      <MockBar />
+      <div className="deck-right">
+        <Scanner />
+        <CopsKnow />
+        <Cash />
+        <Radar onBoard={onBoard} />
+      </div>
+      <GotYou />
     </div>
   );
 }

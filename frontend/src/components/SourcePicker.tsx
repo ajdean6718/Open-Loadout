@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { api } from "../lib/api";
 import { useStore } from "../lib/store";
-import { Notice, Pill, useAction, useLoad } from "./ui";
+import { Notice, Tag, useAction, useLoad } from "./ui";
 
 interface Sources {
   current: { source: string; configured: string; fallback_reason: string | null; alive: boolean };
@@ -37,7 +37,7 @@ export function SourcePicker({ compact = false }: { compact?: boolean }) {
             <li key={o.id} className="border-b border-line px-3.5 py-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold">{o.name}</span>
-                {running ? <Pill tone="emerald">In use</Pill> : chosen ? <Pill tone="amber">Chosen, not available</Pill> : null}
+                {running ? <Tag tone="emerald">In use</Tag> : chosen ? <Tag tone="amber">Chosen, not available</Tag> : null}
                 <span className="ml-auto flex gap-1.5">
                   <button type="button" className="btn btn-sm" disabled={busy !== null} onClick={() => void run("probe", async () => setProbe(await api.post("/api/feed/probe", { video_source: o.id })))}>Test</button>
                   <button type="button" className={`btn btn-sm ${running ? "" : "btn-primary"}`} disabled={busy !== null || running}

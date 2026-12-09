@@ -5,7 +5,7 @@ import { useStore } from "../lib/store";
 import type { RoiBox } from "../lib/types";
 import { ROI_META, RoiEditor } from "../components/RoiEditor";
 import { SourcePicker } from "../components/SourcePicker";
-import { Glyph, Notice, Pill, Region, useAction, useLoad } from "../components/ui";
+import { Glyph, Notice, Panel, Tag, useAction, useLoad } from "../components/ui";
 
 type StepId = "source" | "calibrate" | "lights" | "voice";
 
@@ -13,13 +13,13 @@ function SourceStep() {
   const feed = useStore((s) => s.state!.feed);
   return (
     <div className="grid min-h-0 flex-1 gap-px bg-line xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      <Region title="1. Pick the video source"><SourcePicker /></Region>
-      <Region title="Live preview" aside={<span className="label data">{feed.alive ? `${feed.width}x${feed.height} at ${Math.round(feed.fps ?? 0)} fps` : "no picture"}</span>}>
+      <Panel title="1. Pick the video source"><SourcePicker /></Panel>
+      <Panel title="Live preview" aside={<span className="label data">{feed.alive ? `${feed.width}x${feed.height} at ${Math.round(feed.fps ?? 0)} fps` : "no picture"}</span>}>
         <div className="p-3.5">
           <img src="/api/feed/mjpeg?w=960&fps=6" alt="Live picture from the chosen video source" className="aspect-video w-full border border-line-strong bg-sunken object-contain" />
           <p className="m-0 mt-2 max-w-[62ch] text-sm text-ink-2">You should see the game here. If it is black, check the HDMI cable or the Remote Play window, then press Test on the source.</p>
         </div>
-      </Region>
+      </Panel>
     </div>
   );
 }
@@ -49,7 +49,7 @@ function CalibrateStep() {
 
   return (
     <div className="grid min-h-0 flex-1 gap-px bg-line xl:grid-cols-[minmax(0,1.7fr)_minmax(19rem,1fr)]">
-      <Region title="2. Line the boxes up with the HUD" aside={<span className="label">{dirty ? "Unsaved changes" : loaded.data?.customized ? "Your calibration" : "Default layout"}</span>}>
+      <Panel title="2. Line the boxes up with the HUD" aside={<span className="label">{dirty ? "Unsaved changes" : loaded.data?.customized ? "Your calibration" : "Default layout"}</span>}>
         <div className="p-3.5">
           {loaded.error && <Notice tone="crimson">{loaded.error}</Notice>}
           {rois && <RoiEditor rois={rois} active={active} onActive={setActive} onChange={(next) => { setRois(next); setDirty(true); setSaved(false); }} />}
@@ -61,8 +61,8 @@ function CalibrateStep() {
           </div>
           <p className="m-0 mt-2 max-w-[70ch] text-sm text-ink-2">Drag a box to move it and drag its corner to resize. Keep each box tight around its HUD element. The readings on the right update as soon as you save.</p>
         </div>
-      </Region>
-      <Region title="What the watcher reads">
+      </Panel>
+      <Panel title="What the watcher reads">
         <ul className="m-0 list-none p-0">
           {reads.map(([key, value, ok]) => (
             <li key={key}>
@@ -86,7 +86,7 @@ function CalibrateStep() {
           <input ref={map} type="file" accept="image/png,image/jpeg" className="sr-only" tabIndex={-1} aria-label="Map image"
             onChange={(e) => { const f = e.target.files?.[0]; if (f) { const form = new FormData(); form.append("file", f); void run("map", async () => { const r = await api.upload("/api/map", form); if (!r.ok) throw new Error(r.error); }); } e.target.value = ""; }} />
         </div>
-      </Region>
+      </Panel>
     </div>
   );
 }
@@ -116,7 +116,7 @@ function LightsStep() {
 
   return (
     <div className="grid min-h-0 flex-1 gap-px bg-line xl:grid-cols-2">
-      <Region title="3. Pair the Hue bridge" aside={hue ? <Pill tone={hue.error ? "crimson" : "emerald"}>{hue.error ? "Unreachable" : "Paired"}</Pill> : <Pill glyph="off">Not paired</Pill>}>
+      <Panel title="3. Pair the Hue bridge" aside={hue ? <Tag tone={hue.error ? "crimson" : "emerald"}>{hue.error ? "Unreachable" : "Paired"}</Tag> : <Tag glyph="off">Not paired</Tag>}>
         <ol className="m-0 list-none p-0">
           <li className="border-b border-line px-3.5 py-3">
             <div className="label mb-1.5">Step A: find the bridge</div>
@@ -148,8 +148,8 @@ function LightsStep() {
           {hint && !error && <Notice tone="info">{hint}</Notice>}
         </div>
         <p className="m-0 border-t border-line px-3.5 py-3 text-sm text-ink-2">Using Home Assistant instead? Add its address and a long-lived token in Settings. Scenes named scene.overwatch_wanted_chase, scene.overwatch_night_cruise and so on are triggered automatically.</p>
-      </Region>
-      <Region title="Test scenes" aside={<span className="label">Now: {lights.label || "none"}</span>}>
+      </Panel>
+      <Panel title="Test scenes" aside={<span className="label">Now: {lights.label || "none"}</span>}>
         {!lights.configured && <div className="p-3.5 pb-0"><Notice tone="info">No lights are paired, so scenes are only logged. You can still press these to see the log react.</Notice></div>}
         <div className="flex flex-wrap gap-1.5 p-3.5">
           {scenes.data?.scenes.map((sc) => (
@@ -169,7 +169,7 @@ function LightsStep() {
             </li>
           ))}
         </ul>
-      </Region>
+      </Panel>
     </div>
   );
 }
@@ -191,7 +191,7 @@ function VoiceStep() {
 
   return (
     <div className="grid min-h-0 flex-1 gap-px bg-line xl:grid-cols-2">
-      <Region title="4. Connect the voice" aside={<Pill tone={agent.state === "live" ? "emerald" : agent.state === "error" ? "crimson" : "plain"} glyph={agent.state === "live" ? "ok" : agent.state === "error" ? "err" : "off"}>{agent.state === "live" ? `Live on ${agent.model}` : agent.configured ? agent.state : "No key yet"}</Pill>}>
+      <Panel title="4. Connect the voice" aside={<Tag tone={agent.state === "live" ? "emerald" : agent.state === "error" ? "crimson" : "plain"} glyph={agent.state === "live" ? "ok" : agent.state === "error" ? "err" : "off"}>{agent.state === "live" ? `Live on ${agent.model}` : agent.configured ? agent.state : "No key yet"}</Tag>}>
         <div className="grid gap-3 p-3.5">
           <p className="m-0 max-w-[62ch] text-sm text-ink-2">The handler's voice runs on Gemini Live. Paste an API key from Google AI Studio. It is stored only on this Mac, in the data folder, and is never shown again.</p>
           <form className="flex gap-1.5" onSubmit={(e) => { e.preventDefault(); if (key) void saveKey(); }}>
@@ -210,8 +210,8 @@ function VoiceStep() {
           {error && <Notice tone="crimson">{error}</Notice>}
           {!agent.configured && <Notice tone="info">Without a key the co-pilot still runs: callouts appear on the deck, typed commands work, and this device can read callouts aloud.</Notice>}
         </div>
-      </Region>
-      <Region title="Mic and speaker check">
+      </Panel>
+      <Panel title="Mic and speaker check">
         <ul className="m-0 list-none p-0">
           <li className="border-b border-line px-3.5 py-3">
             <div className="label mb-1.5">Speaker on this device</div>
@@ -244,7 +244,7 @@ function VoiceStep() {
             {agent.local_audio.error && <div className="mt-2"><Notice tone="amber">{agent.local_audio.error}</Notice></div>}
           </li>
         </ul>
-      </Region>
+      </Panel>
     </div>
   );
 }

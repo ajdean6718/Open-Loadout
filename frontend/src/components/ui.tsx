@@ -1,72 +1,120 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import type { Tone } from "../lib/types";
+import { api } from "../lib/api";
+import type { Item, Tone } from "../lib/types";
 
 export type GlyphKind = "ok" | "warn" | "off" | "err" | "busy";
 
 /** Status shape. Paired with a word everywhere, so meaning never depends on color. */
 export function Glyph({ kind }: { kind: GlyphKind }) {
-  const common = { width: 9, height: 9, viewBox: "0 0 10 10", "aria-hidden": true } as const;
+  const common = { width: 10, height: 10, viewBox: "0 0 10 10", "aria-hidden": true, className: "glyph" } as const;
   if (kind === "ok") return <svg {...common}><circle cx="5" cy="5" r="4" fill="currentColor" /></svg>;
-  if (kind === "warn") return <svg {...common}><path d="M5 1l4.5 8h-9z" fill="currentColor" /></svg>;
+  if (kind === "warn") return <svg {...common}><path d="M5 0.8l4.6 8.4H0.4z" fill="currentColor" /></svg>;
   if (kind === "err") return <svg {...common}><rect x="1" y="1" width="8" height="8" fill="currentColor" /></svg>;
-  if (kind === "busy") return <svg {...common} className="pulse"><circle cx="5" cy="5" r="4" fill="currentColor" /></svg>;
-  return <svg {...common}><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>;
+  if (kind === "busy") return <svg {...common} className="glyph pulse"><circle cx="5" cy="5" r="4" fill="currentColor" /></svg>;
+  return <svg {...common}><circle cx="5" cy="5" r="3.3" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>;
 }
 
-const toneClass: Record<Tone, string> = { emerald: "tone-emerald", amber: "tone-amber", crimson: "tone-crimson", info: "tone-info", plain: "" };
+// The server names its good tone "emerald". On screen that is the teal accent.
+const toneClass: Record<Tone, string> = { emerald: "tone-teal", amber: "tone-amber", crimson: "tone-crimson", info: "tone-info", plain: "" };
 const glyphFor: Record<Tone, GlyphKind> = { emerald: "ok", amber: "warn", crimson: "err", info: "ok", plain: "off" };
 
-export function Pill({ tone = "plain", glyph, title, children }: { tone?: Tone; glyph?: GlyphKind | null; title?: string; children: ReactNode }) {
+/** A small state tag: a shape and a word. */
+export function Tag({ tone = "plain", glyph, title, children }: { tone?: Tone; glyph?: GlyphKind | null; title?: string; children: ReactNode }) {
   const g = glyph === undefined ? glyphFor[tone] : glyph;
   return (
-    <span className={`pill ${toneClass[tone]}`} title={title}>
+    <span className={`tag ${toneClass[tone]}`} title={title}>
       {g && <Glyph kind={g} />}
       {children}
     </span>
   );
 }
 
-/** A switch drawn as a console key. On is shown by a filled shape, a pressed key and the word, not by color alone. */
-export function Toggle({ on, label, onText = "ON", offText = "OFF", onChange, warn = false, title }: {
-  on: boolean; label: string; onText?: string; offText?: string; onChange: (next: boolean) => void; warn?: boolean; title?: string;
+/** An on/off switch. On is shown by a filled shape and the word, not by color alone. */
+export function Switch({ on, label, onText = "On", offText = "Off", onChange, warn = false, title, disabled = false }: {
+  on: boolean; label: string; onText?: string; offText?: string; onChange: (next: boolean) => void; warn?: boolean; title?: string; disabled?: boolean;
 }) {
   return (
-    <button type="button" className={`btn btn-sm ${on && warn ? "tone-amber" : ""}`} aria-pressed={on} onClick={() => onChange(!on)} title={title}>
-      <span className={on ? (warn ? "text-amber" : "text-emerald") : "text-ink-3"}><Glyph kind={on ? "ok" : "off"} /></span>
-      <span>{label}</span>
-      <span className={on ? "text-ink" : "text-ink-3"}>{on ? onText : offText}</span>
+    <button type="button" role="switch" aria-checked={on} className="switch" data-warn={warn || undefined} disabled={disabled} onClick={() => onChange(!on)} title={title}>
+      <span className="switch-label">{label}</span>
+      <span className="switch-state"><Glyph kind={on ? (warn ? "warn" : "ok") : "off"} />{on ? onText : offText}</span>
     </button>
   );
 }
 
-export function Region({ title, aside, children, className = "", dim = false }: { title: ReactNode; aside?: ReactNode; children: ReactNode; className?: string; dim?: boolean }) {
+/** A flat translucent panel with a capital title. The body scrolls when it has to. */
+export function Panel({ title, aside, children, className = "", bar }: { title: ReactNode; aside?: ReactNode; children: ReactNode; className?: string; bar?: "pink" | "teal" | "amber" | "crimson" }) {
   return (
-    <section className={`region ${className}`}>
-      <header className="region-head">
-        <h2 className="label text-ink-2 m-0">{title}</h2>
+    <section className={`panel ${className}`} data-bar={bar}>
+      <header className="panel-head">
+        <h2 className="label m-0">{title}</h2>
         {aside}
       </header>
-      <div className={`region-body transition-opacity duration-200 ${dim ? "opacity-45" : ""}`}>{children}</div>
+      <div className="panel-body">{children}</div>
     </section>
+  );
+}
+
+/** A row of choices where one is picked. */
+export function Segmented<T extends string>({ value, onChange, options, label }: { value: T; onChange: (v: T) => void; options: { id: T; label: string; count?: number }[]; label: string }) {
+  return (
+    <div role="group" aria-label={label} className="seg">
+      {options.map((o) => (
+        <button key={o.id} type="button" className="seg-item" aria-pressed={value === o.id} onClick={() => onChange(o.id)}>
+          {o.label}
+          {!!o.count && <span className="seg-count">{o.count}</span>}
+        </button>
+      ))}
+    </div>
   );
 }
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="px-3.5 py-6 text-sm text-ink-2">
-      <div className="label mb-1">{title}</div>
-      {children}
+    <div className="empty">
+      <div className="label">{title}</div>
+      {children && <p className="m-0 mt-1">{children}</p>}
     </div>
   );
 }
 
 export function Notice({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
-    <div className={`flex items-start gap-2 border px-3 py-2 text-sm rounded-sm ${toneClass[tone]}`} role={tone === "crimson" ? "alert" : "status"}>
-      <span className="mt-[5px]"><Glyph kind={glyphFor[tone]} /></span>
-      <div className="text-ink">{children}</div>
+    <div className={`notice ${toneClass[tone]}`} role={tone === "crimson" ? "alert" : "status"}>
+      <Glyph kind={glyphFor[tone]} />
+      <div>{children}</div>
     </div>
   );
+}
+
+/** A thin meter: how much of a thing is done. The words beside it carry the numbers. */
+export function Meter({ value, max, label }: { value: number; max: number; label: string }) {
+  const part = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
+  return (
+    <span className="meter" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
+      <span style={{ transform: `scaleX(${part})` }} />
+    </span>
+  );
+}
+
+/** Check a collectible or place off, or back on. */
+export function CheckBox({ item, onDone }: { item: Item; onDone?: () => void }) {
+  const found = !!item.found;
+  return (
+    <button type="button" role="checkbox" aria-checked={found} className="check" aria-label={`${found ? "Uncheck" : "Check off"} ${item.name}`}
+      onClick={() => void api.post(`/api/kb/items/${encodeURIComponent(item.id)}/found`, { found: !found }).then(onDone).catch(() => undefined)}>
+      <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" /></svg>
+    </button>
+  );
+}
+
+/** The current time in seconds, refreshed on a slow tick so "2 min ago" stays true. */
+export function useNow(everyMs = 20000) {
+  const [now, setNow] = useState(() => Date.now() / 1000);
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now() / 1000), everyMs);
+    return () => clearInterval(t);
+  }, [everyMs]);
+  return now;
 }
 
 /** Load something, with loading and error states and a reload function. */

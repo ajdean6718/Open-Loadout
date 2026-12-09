@@ -1,5 +1,5 @@
 // Live link to the server. One WebSocket feeds a tiny store that React reads with useSyncExternalStore.
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { AppState, Clip, Ev, Line } from "./types";
 
 export interface Store {
@@ -116,4 +116,17 @@ const subscribe = (l: () => void) => {
 
 export function useStore<T>(pick: (s: Store) => T): T {
   return useSyncExternalStore(subscribe, () => pick(store));
+}
+
+/** True for a moment after a clip is saved, so the screen can confirm it. */
+export function useClipFlash(ms = 2600) {
+  const stamp = useStore((s) => s.clipStamp);
+  const [shown, setShown] = useState<number | null>(null);
+  useEffect(() => {
+    if (!stamp) return;
+    setShown(stamp.at);
+    const t = setTimeout(() => setShown(null), ms);
+    return () => clearTimeout(t);
+  }, [stamp, ms]);
+  return !!stamp && shown === stamp.at ? stamp : null;
 }

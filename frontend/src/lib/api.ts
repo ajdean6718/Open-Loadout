@@ -36,6 +36,14 @@ export const clock = (at: number | string) => {
   return d.toLocaleTimeString("en-US", { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" });
 };
 
+/** "now", "4 min ago", "2 h ago". Both times are in seconds. */
+export const ago = (at: number, now: number) => {
+  const s = Math.max(0, now - at);
+  if (s < 50) return "now";
+  if (s < 3570) return `${Math.max(1, Math.round(s / 60))} min ago`;
+  return `${Math.round(s / 3600)} h ago`;
+};
+
 export const day = (at: string) =>
   new Date(at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
 

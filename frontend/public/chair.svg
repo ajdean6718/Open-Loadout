@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="The Chair, seen from behind in a headset">
+<title>The Chair</title>
+<defs>
+<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200"><stop offset="0" stop-color="#0f4257"/><stop offset=".32" stop-color="#2f97a3"/><stop offset=".7" stop-color="#1f7286"/><stop offset="1" stop-color="#123f58"/></linearGradient>
+<radialGradient id="b" gradientUnits="userSpaceOnUse" cx="101" cy="70" r="92"><stop offset="0" stop-color="#f4fffd" stop-opacity=".96"/><stop offset=".5" stop-color="#b6ece6" stop-opacity=".5"/><stop offset="1" stop-color="#7fdcd2" stop-opacity="0"/></radialGradient>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="0" y1="146" x2="0" y2="200"><stop offset="0" stop-color="#293b66"/><stop offset="1" stop-color="#111b33"/></linearGradient>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="21" y1="0" x2="181" y2="0"><stop offset="0" stop-color="#2fe0c6"/><stop offset=".38" stop-color="#a9bcdc"/><stop offset=".62" stop-color="#a9bcdc"/><stop offset="1" stop-color="#ff3d9a"/></linearGradient>
+</defs>
+<rect width="200" height="200" fill="url(#a)"/>
+<rect width="200" height="200" fill="url(#b)"/>
+<g transform="translate(101 24) scale(.66)">
+<path fill="#05070d" d="M2 0C32 0 53 22 53 52C53 74 48 92 40 108C36 116 35 126 37 134C40 144 54 149 68 154C88 161 102 170 108 184C113 196 115 210 115 226V330H-115V226C-115 210-113 196-108 184C-102 170-88 161-68 154C-54 149-39 144-36 134C-34 126-35 116-39 106C-46 90-50 72-50 52C-50 22-28 0 2 0Z"/>
+<path fill="#0c1220" d="M-60 153C-52 135-30 125 0 125C30 125 53 135 62 153C54 177 30 193 2 195C-28 193-52 177-60 153Z"/>
+<path fill="#0c1422" d="M58 42C68 43 74 55 74 70C74 85 68 97 58 98H49V42Z"/>
+<path fill="none" stroke="#0c1422" stroke-width="9" stroke-linecap="round" d="M-63 44C-67 4-40-4 2-4C44-4 68 4 64 44"/>
+<path fill="#0c1422" d="M-72 40C-82 41-87 54-87 70C-87 86-82 99-72 100H-56C-49 98-46 85-46 70C-46 55-49 42-56 40Z"/>
+<path fill="none" stroke="#0c1422" stroke-width="7" stroke-linecap="round" d="M-74 96C-84 104-94 116-96 130"/>
+<ellipse fill="#0c1422" cx="-97" cy="139" rx="7.500" ry="10.500" transform="rotate(-10 -97 139)"/>
+<g fill="none" stroke-linecap="round" stroke-width="3">
+<path stroke="#2fe0c6" d="M-77 44C-84 49-87 58-87 70C-87 82-84 91-78 96M-36 121C-35 128-35 131-37 135C-40 145-55 150-68 154C-88 161-102 170-108 184"/>
+<path stroke="#ff3d9a" d="M71 51C74 58 74 82 70 91M37 121C36 128 36 131 38 135C41 145 55 150 68 154C88 161 102 170 108 184"/>
+<path stroke="#2fe0c6" stroke-opacity=".45" stroke-width="2.200" d="M-58 151C-50 136-32 128-8 126"/>
+<path stroke="#ff3d9a" stroke-opacity=".45" stroke-width="2.200" d="M60 151C52 136 34 128 12 126"/>
+</g>
+</g>
+<path fill="url(#c)" d="M21 204V170C21 157 29 150 44 148C82 143 120 143 158 148C173 150 181 157 181 170V204Z"/>
+<path fill="none" stroke="#fff" stroke-opacity=".07" d="M46 162C84 157 118 157 156 162M64 160C60 176 60 190 62 204M138 160C142 176 142 190 140 204"/>
+<path fill="url(#d)" d="M21 172C21 158 29 150 44 148C82 143 120 143 158 148C173 150 181 158 181 172C179 162 171 156 158 153.500C120 148.500 82 148.500 44 153.500C31 156 23 162 21 172Z"/>
+</svg>

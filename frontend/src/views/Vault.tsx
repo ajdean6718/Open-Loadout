@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { api, day } from "../lib/api";
 import { useStore } from "../lib/store";
 import type { Clip } from "../lib/types";
-import { Empty, Notice, Region, useAction, useLoad } from "../components/ui";
+import { Empty, Notice, Panel, useAction, useLoad } from "../components/ui";
 
 const reasonLabel = (r: string) => (r.startsWith("auto:") ? `Auto, ${r.slice(5).replace(/_/g, " ")}` : r === "voice" ? "Clip that" : "Manual");
 const length = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
@@ -51,7 +51,7 @@ export function Vault() {
 
   return (
     <div className="grid min-h-0 flex-1 gap-px bg-line lg:grid-cols-[minmax(0,1fr)_26rem]">
-      <Region title="Clip vault" aside={<span className="label data">{clips.length} clip{clips.length === 1 ? "" : "s"}</span>}>
+      <Panel title="Clip vault" aside={<span className="label data">{clips.length} clip{clips.length === 1 ? "" : "s"}</span>}>
         {error && <div className="p-3.5"><Notice tone="crimson">{error}</Notice></div>}
         {!clipper.available && <div className="p-3.5"><Notice tone="amber">Clips are off because ffmpeg is not installed on the Mac. Run ./start.sh again and it will tell you how to add it.</Notice></div>}
         {loading && !data && <Empty title="Opening the vault" />}
@@ -78,12 +78,12 @@ export function Vault() {
             </li>
           ))}
         </ul>
-      </Region>
-      <Region title={current ? current.label || "Untitled clip" : "Player"}>
+      </Panel>
+      <Panel title={current ? current.label || "Untitled clip" : "Player"}>
         {current
           ? <Detail clip={current} onChanged={reload} onDeleted={() => { setSelected(null); reload(); }} />
           : <Empty title="Pick a clip">Choose a clip on the left to watch, rename, download or delete it.</Empty>}
-      </Region>
+      </Panel>
     </div>
   );
 }

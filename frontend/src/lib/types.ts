@@ -1,3 +1,4 @@
+// Tones as the server names them. "emerald" is the good tone, drawn in teal.
 export type Tone = "emerald" | "amber" | "crimson" | "info" | "plain";
 
 export interface Obs {
@@ -147,6 +148,8 @@ export interface Ev {
   tone: Tone;
   spoken?: boolean;
   item_id?: string | null;
+  callout_id?: number; // set when the event is a line the Chair said or showed
+  clip_id?: number;
 }
 
 export interface RoiBox {

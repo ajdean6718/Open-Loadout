@@ -2,8 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { api, categoryLabel } from "../lib/api";
 import { useStore } from "../lib/store";
 import type { Item } from "../lib/types";
-import { CheckBox } from "../components/Intel";
-import { Empty, Notice, Region, useAction, useLoad } from "../components/ui";
+import { CheckBox, Empty, Notice, Panel, useAction, useLoad } from "../components/ui";
 
 interface Meta {
   regions: { slug: string; name: string; blurb: string }[];
@@ -103,7 +102,7 @@ export function Tracker() {
   const stats = meta.data?.stats;
   return (
     <div className="grid min-h-0 flex-1 gap-px bg-line lg:grid-cols-[17rem_minmax(0,1fr)_22rem]">
-      <Region title="100% tracker" aside={stats && <span className="label data">{stats.percent}%</span>}>
+      <Panel title="100% tracker" aside={stats && <span className="label data">{stats.percent}%</span>}>
         {stats && (
           <div className="border-b border-line px-3.5 py-3">
             <div className="data text-xl font-semibold">{stats.found}<span className="text-ink-3"> / {stats.total}</span></div>
@@ -142,9 +141,9 @@ export function Tracker() {
             ))}
           </div>
         </div>
-      </Region>
+      </Panel>
 
-      <Region title="Collectibles and places" aside={<span className="label data">{items.data ? `${items.data.items.length} of ${items.data.total}` : ""}</span>}>
+      <Panel title="Collectibles and places" aside={<span className="label data">{items.data ? `${items.data.items.length} of ${items.data.total}` : ""}</span>}>
         {items.error && <div className="p-3.5"><Notice tone="crimson">{items.error}</Notice></div>}
         {items.loading && !items.data && <Empty title="Loading the board" />}
         {items.data && items.data.items.length === 0 && (
@@ -166,9 +165,9 @@ export function Tracker() {
             </li>
           ))}
         </ul>
-      </Region>
+      </Panel>
 
-      <Region title="Knowledge base">
+      <Panel title="Knowledge base">
         <form className="flex gap-1.5 border-b border-line p-3.5" onSubmit={(e) => { e.preventDefault(); setQuery(q.trim()); }}>
           <label htmlFor="kb-q" className="sr-only">Search the knowledge base</label>
           <input id="kb-q" className="field" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tips, missions, places" />
@@ -203,7 +202,7 @@ export function Tracker() {
         {stats && stats.counts.sample_items > 0 && (
           <div className="px-3.5 pb-3.5"><Notice tone="amber">{stats.counts.sample_items} entries are starter samples so the app works on day one. Their positions are not verified. Import a real marker export to replace them.</Notice></div>
         )}
-      </Region>
+      </Panel>
     </div>
   );
 }
