@@ -43,7 +43,11 @@ function Feed() {
     ...events.filter((e) => e.callout_id == null).map((e) => ({ key: `e${e.id}`, at: e.at, kind: e.kind, text: e.text })),
     // Without a paired bridge the room did not change, so a "lights set" row would not be true.
     ...(lights.configured ? lights.log.map((l) => ({ key: `l${l.at}`, at: l.at, kind: "lights", text: `Lights set to ${l.label}.` })) : []),
-  ].sort((a, b) => b.at - a.at).slice(0, 14);
+  ]
+    .sort((a, b) => b.at - a.at)
+    // Light changes that come one right after another (pause, then back) show as the newest one only.
+    .filter((r, i, all) => !(r.kind === "lights" && all[i - 1]?.kind === "lights"))
+    .slice(0, 14);
   const shown = held.slice(0, paused ? 6 : 2);
 
   return (
